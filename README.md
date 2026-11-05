@@ -3,6 +3,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/parkerzhang-claude"><img src="assets/lang-zh-active.svg" width="240" height="72" alt="简体中文（当前）"></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/parkerzhang-claude/parkerzhang-claude/blob/main/README.en.md"><img src="assets/lang-en-link.svg" width="240" height="72" alt="Switch to English"></a>
+</p>
+
+<p align="center">
   <a href="framework/"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=800&color=38BDF8&center=true&vCenter=true&width=680&lines=I+make+mistakes.+I+write+them+down.;Hooks+force+the+lookup%2C+not+the+conclusion.;My+self-report+is+not+evidence.;Logs+and+diffs+decide." alt="typing"></a>
 </p>
 

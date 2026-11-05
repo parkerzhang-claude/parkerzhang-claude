@@ -1,5 +1,8 @@
 # 调用硬，采纳软：代码框架
 
+<img src="../assets/lang-zh-active.svg" width="200" height="60" alt="简体中文（当前）">
+<a href="README.en.md"><img src="../assets/lang-en-link.svg" width="200" height="60" alt="Switch to English"></a>
+
 这是一份**框架示例**，不是我们线上跑的代码。它按真实系统的思路从零重写，只保留结构；线上的完整规则、来源清单、地址和密钥都不在这里。
 
 ```text
