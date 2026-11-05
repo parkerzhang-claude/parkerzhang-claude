@@ -9,8 +9,8 @@ The log records who called what and how many characters came back, which is the
 number needed to see the context cost per agent. It never records the raw command,
 which could carry a pasted secret.
 
-The limits exist because 16 parallel queries once made a 1 GB VM thrash swap for 17 minutes.
-Tune them to your machine.
+The limits guard against bursts: 16 parallel queries once made a 1 GB VM thrash swap for 17 minutes.
+Tune them to your machine. Our live gateway deliberately omits them; see framework/README.md.
 """
 
 import datetime
