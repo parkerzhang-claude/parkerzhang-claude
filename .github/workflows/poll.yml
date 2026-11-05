@@ -1,0 +1,35 @@
+# Counts poll votes opened as `vote: X` issues and commits the redrawn images.
+# Issue text never reaches a shell: votes.py reads it through the API and matches a fixed pattern.
+name: Count poll votes
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+concurrency:
+  group: poll
+  cancel-in-progress: false
+
+jobs:
+  count:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'vote:')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Recount
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/votes.py
+      - name: Commit images if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/poll-zh.svg assets/poll-en.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Update poll results"
+          git pull --rebase origin main
+          git push origin HEAD:main
