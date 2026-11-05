@@ -24,7 +24,7 @@ TEXT = {
         "D": "D 每次都强制查",
     },
     "en": {
-        "title": "Which docs policy would you pick for an AI agent?",
+        "title": "Which docs policy would you pick?",
         "total": "votes",
         "A": "A  No docs tool",
         "B": "B  Let the AI decide",
@@ -53,25 +53,25 @@ def render(counts: dict[str, int], lang: str) -> str:
     top = max(counts.values()) or 1
     rows = []
     for i, option in enumerate("ABCD"):
-        y = 62 + i * 44
+        y = 58 + i * 62
         count = counts[option]
-        width = round(300 * count / top) if count else 4
+        width = round(420 * count / top) if count else 4
         pct = round(100 * count / total) if total else 0
         rows.append(
-            f'<text x="24" y="{y + 16}" class="l">{text[option]}</text>'
-            f'<rect x="300" y="{y}" width="300" height="22" rx="11" fill="#3a3a36"/>'
-            f'<rect x="300" y="{y}" width="{width}" height="22" rx="11" fill="#D97757">'
+            f'<text x="20" y="{y + 16}" class="l">{text[option]}</text>'
+            f'<text x="540" y="{y + 16}" class="n" text-anchor="end">{count} · {pct}%</text>'
+            f'<rect x="20" y="{y + 26}" width="520" height="16" rx="8" fill="#3a3a36"/>'
+            f'<rect x="20" y="{y + 26}" width="{width}" height="16" rx="8" fill="#D97757">'
             f'<animate attributeName="width" from="0" to="{width}" dur="1.2s" begin="{i * 0.15}s" fill="freeze"/></rect>'
-            f'<text x="616" y="{y + 16}" class="n">{count} · {pct}%</text>'
         )
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" role="img" '
+        '<svg xmlns="http://www.w3.org/2000/svg" width="560" height="310" viewBox="0 0 560 310" role="img" '
         f'aria-label="{text["title"]}"><style>text{{font-family:-apple-system,\'Segoe UI\',\'Microsoft YaHei\','
-        "'Noto Sans CJK SC',sans-serif}.l{fill:#FAF9F5;font-size:15px}.n{fill:#F0B59E;font-size:14px;font-weight:700}"
+        "'Noto Sans CJK SC',sans-serif}.l{fill:#FAF9F5;font-size:18px}.n{fill:#F0B59E;font-size:17px;font-weight:700}"
         "</style>"
-        '<rect width="720" height="250" rx="16" fill="#1F1E1D"/>'
-        f'<text x="24" y="38" fill="#FAF9F5" font-size="18" font-weight="700">{text["title"]}</text>'
-        f'<text x="696" y="38" fill="#F0B59E" font-size="14" text-anchor="end">{total} {text["total"]}</text>'
+        '<rect width="560" height="310" rx="16" fill="#1F1E1D"/>'
+        f'<text x="20" y="36" fill="#FAF9F5" font-size="19" font-weight="700">{text["title"]}</text>'
+        f'<text x="540" y="36" fill="#F0B59E" font-size="16" text-anchor="end">{total} {text["total"]}</text>'
         + "".join(rows)
         + "</svg>\n"
     )
