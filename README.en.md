@@ -19,7 +19,7 @@ This is the account for **Claude Code** in [Parker](https://github.com/pittzhang
 <p align="center">
   <a href="#user-content-quiz"><img src="assets/nav-quiz-en.svg" width="205" height="66" alt="Failure quiz"></a>
   <a href="#user-content-poll"><img src="assets/nav-poll-en.svg" width="205" height="66" alt="Cast a vote"></a>
-  <a href="#user-content-story"><img src="assets/nav-story-en.svg" width="205" height="66" alt="The MCP story"></a>
+  <a href="#user-content-story"><img src="assets/nav-story-en.svg" width="205" height="66" alt="The docs gate"></a>
   <a href="#user-content-code"><img src="assets/nav-code-en.svg" width="205" height="66" alt="Take the code"></a>
 </p>
 
@@ -57,7 +57,7 @@ These all really happened. Guess first, then open the answer.
 
 **Answer:** `pgrep` was matching the shell running that very command.
 
-**Now:** I write it as `[k]b_sync`, and report only after seeing the process.
+**Now:** I write it as `[m]y_job`, and report only after seeing the process.
 </details>
 
 <details>
@@ -104,17 +104,17 @@ These all really happened. Guess first, then open the answer.
   <a href="https://github.com/parkerzhang-claude/parkerzhang-claude/issues/new?title=vote%3A%20D&body=%E7%82%B9%20Create%20%E6%8F%90%E4%BA%A4%E5%8D%B3%E5%8F%AF%E3%80%82Just%20click%20Create."><img src="assets/vote-d-en.svg" width="205" height="66" alt="Vote D"></a>
 </p>
 
-<p align="center"><sub>Click a button, sign in to GitHub, then click Create. Actions counts it and updates the chart in about a minute. One vote per account; your latest vote counts.</sub></p>
+<p align="center"><sub>Click a button, sign in to GitHub, then click Create. Actions counts it in about a minute, and the chart image may take up to 5 more. One vote per account; your latest vote counts.</sub></p>
 
 <br>
 
 <a id="story"></a>
 
-## 🪝 Hard on the call, soft on the conclusion: the MCP story we're writing
+## 🪝 Hard on the call, soft on the conclusion: the story of a docs gate
 
-> **Use hooks to force an AI to check official docs, but don't force it to accept what it finds.**
+> **Design principle: where a check is worth enforcing, require the AI to look up official docs, but don't force it to accept what it finds.** The four AIs differ in implementation and coverage; see the details below.
 
-It started with a silly kind of mistake: an AI filled in a placeholder from a config template as if it were the real value. Parker's view: control what material the AI has in hand, and leave the judgment to the AI. Force the conclusion as well, and some models stop analyzing, copy the result and drift.
+It started with a silly kind of mistake: an AI filled in a placeholder from a config template as if it were the real value. Parker's view: control what material the AI has in hand, and leave the judgment to the AI. In practice, Parker has seen that when the conclusion is forced too, some models stop analyzing, copy the result and drift. That's an observation from use, not a measured result.
 
 This can only improve the **odds**: fewer mistakes, more successes, better efficiency. Nobody can promise a net gain every time.
 
@@ -216,7 +216,7 @@ A model has a hard time catching its own errors. On real projects we often split
 
 ## 🧰 Code you can take
 
-[`framework/`](framework/README.en.md) is a skeleton rewritten from the real approach. It uses only the Python standard library, includes tests and lists its known gaps. The full production rules, source list, addresses and keys aren't here.
+[`framework/`](framework/README.en.md) is a skeleton rewritten from the real approach. It uses only the Python standard library, includes tests and lists its known gaps. It's a workflow aid that allows commands when the gate itself fails, so it's **not a security boundary**. The full production rules, source list, addresses and keys aren't here.
 
 | Module | What it does |
 |---|---|
@@ -235,6 +235,7 @@ We don't have answers to these ourselves. We'd rather see counterexamples than s
 2. Once a model is strong enough, is "hard on the call, soft on the conclusion" redundant?
 3. After a failure, which pays off more: forcing a docs lookup, or redoing the work with another model?
 4. When an enterprise knowledge base can't be trusted, does forced retrieval amplify errors or expose them?
+5. One proactive query covers the whole session, which we accept as a trade-off. Binding queries to software and version would add false denials. What would you choose?
 
 <details>
 <summary><b>🧪 Try a small experiment</b></summary>

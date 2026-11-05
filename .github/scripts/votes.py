@@ -55,7 +55,7 @@ def render(counts: dict[str, int], lang: str) -> str:
     for i, option in enumerate("ABCD"):
         y = 58 + i * 62
         count = counts[option]
-        width = round(420 * count / top) if count else 4
+        width = round(520 * count / top) if count else 4
         pct = round(100 * count / total) if total else 0
         rows.append(
             f'<text x="20" y="{y + 16}" class="l">{text[option]}</text>'

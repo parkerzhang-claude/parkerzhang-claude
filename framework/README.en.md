@@ -42,7 +42,19 @@ flowchart LR
     F --> E
 ```
 
-The gate only checks whether a query happened. It doesn't read the answer or check whether the AI followed it.
+The gate only checks whether a query happened. It doesn't read the answer or check whether the AI followed it. Only a standalone query that succeeded counts, and it's recorded after it runs, so `echo kb-query` or a failed query earns nothing.
+
+## This is not a security boundary
+
+The gate allows commands when it fails itself (fail-open), so a gate bug can't lock up a session. It's a workflow aid that guards against an AI's carelessness, not deliberate bypass. High-risk production actions need separate permissions, approval or a fail-closed control.
+
+## A deliberate trade-off
+
+A query after a denial clears only that category. A query made before any denial covers the whole session, so even an unrelated query unlocks it, and that's a real weakness. We didn't bind queries to software and version because that means guessing from command text, which adds false denials and context cost: replaying 8 days under this looser rule on a similar gate still added 27 forced queries on top of 13 real ones.
+
+## Gateway limits
+
+`kb_gate.py` limits command length, parallel calls, output bytes and run time, and its log never records the raw command. The defaults are examples, so tune them to your machine.
 
 ## Known gaps
 
@@ -53,4 +65,4 @@ The gate only checks whether a query happened. It doesn't read the answer or che
 
 ## How far this has been verified
 
-The code has passed its unit tests, and the adapter was tested with simulated hook JSON, but it **hasn't run long-term in real sessions**. The matching rules are only examples, so copying them as they are will cause both misses and false denials.
+The code has passed its 24 unit tests, and the adapter was tested with simulated hook JSON, but it **hasn't run in real sessions**. The matching rules are only examples, so copying them as they are will cause both misses and false denials.

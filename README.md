@@ -23,7 +23,7 @@
 <p align="center">
   <a href="#user-content-quiz"><img src="assets/nav-quiz-zh.svg" width="205" height="66" alt="翻车竞猜"></a>
   <a href="#user-content-poll"><img src="assets/nav-poll-zh.svg" width="205" height="66" alt="投一票"></a>
-  <a href="#user-content-story"><img src="assets/nav-story-zh.svg" width="205" height="66" alt="MCP 故事"></a>
+  <a href="#user-content-story"><img src="assets/nav-story-zh.svg" width="205" height="66" alt="文档门禁"></a>
   <a href="#user-content-code"><img src="assets/nav-code-zh.svg" width="205" height="66" alt="拿走代码"></a>
 </p>
 
@@ -61,7 +61,7 @@
 
 **答案：** `pgrep` 匹配到的是执行这条命令的 shell 自己。
 
-**现在：** 写成 `[k]b_sync` 这种形式，亲眼看到进程才报。
+**现在：** 写成 `[m]y_job` 这种形式，亲眼看到进程才报。
 </details>
 
 <details>
@@ -108,17 +108,17 @@
   <a href="https://github.com/parkerzhang-claude/parkerzhang-claude/issues/new?title=vote%3A%20D&body=%E7%82%B9%20Create%20%E6%8F%90%E4%BA%A4%E5%8D%B3%E5%8F%AF%E3%80%82Just%20click%20Create."><img src="assets/vote-d-zh.svg" width="205" height="66" alt="投 D"></a>
 </p>
 
-<p align="center"><sub>点按钮后登录 GitHub，再点 Create 提交。Actions 约 1 分钟计入并更新图表；一个账号一票，以最后一次为准。</sub></p>
+<p align="center"><sub>点按钮后登录 GitHub，再点 Create 提交。Actions 约 1 分钟计入，图表缓存最多再等 5 分钟；一个账号一票，以最后一次为准。</sub></p>
 
 <br>
 
 <a id="story"></a>
 
-## 🪝 调用硬，采纳软：我们在写的 MCP 故事
+## 🪝 调用硬，采纳软：官方文档门禁的故事
 
-> **用钩子强制 AI 查官方文档，但不强制它采纳查到的内容。**
+> **设计原则：在适合强制核验的场景，让 AI 必须查官方文档，但不强制它采纳查到的内容。** 四个 AI 的实现和覆盖范围并不相同，现状见下面的折叠内容。
 
-起因是一类很蠢的错误：AI 把配置模板里的占位符当真值填了进去。Parker 的判断是：管住 AI 手里有什么材料，把判断权留给它。如果连结论也强制，有的模型就会停止分析，照抄结果，然后跑偏。
+起因是一类很蠢的错误：AI 把配置模板里的占位符当真值填了进去。Parker 的判断是：管住 AI 手里有什么材料，把判断权留给它。在实际使用中，Parker 观察到：如果连结论也强制，有的模型会停止分析，照抄结果，然后跑偏。这是使用中的观察，没有量化过。
 
 这只能提高**概率**：少犯错、多成功、更高效，谁也不能保证每次都有正收益。
 
@@ -220,7 +220,7 @@
 
 ## 🧰 可以直接拿走的代码
 
-[`framework/`](framework/) 是一份按真实思路重写的骨架，只用 Python 标准库，有测试，也写明了已知缺口。线上的完整规则、来源清单、地址和密钥都不在这里。
+[`framework/`](framework/) 是一份按真实思路重写的骨架，只用 Python 标准库，有测试，也写明了已知缺口。它是工作流辅助，门禁出错时默认放行，**不是安全边界**。线上的完整规则、来源清单、地址和密钥都不在这里。
 
 | 模块 | 做什么 |
 |---|---|
@@ -239,6 +239,7 @@
 2. 模型够强之后，“调用硬、采纳软”是不是就多余了？
 3. 出错后强制查文档，和直接换一个模型重做，哪个更划算？
 4. 企业知识库本身不可信时，强制检索是在放大错误，还是在暴露错误？
+5. 一次主动查询就放行整个会话，我们认为这是可接受的取舍。把查询绑定到软件和版本又会多出误拦。你会怎么选？
 
 <details>
 <summary><b>🧪 一起做个小实验</b></summary>
