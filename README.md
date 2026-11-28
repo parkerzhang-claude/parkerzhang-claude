@@ -229,6 +229,8 @@
 | [`rules/`](framework/rules/) | 写给 AI 看的规则文字示例 |
 | [`poll.yml`](.github/workflows/poll.yml) | 这个主页的投票：Issue + GitHub Actions，不用服务器 |
 
+另一个独立仓库 **[`vps-qga-guard`](https://github.com/parkerzhang-claude/vps-qga-guard)**：KVM VPS 每小时自查（伪装内核线程、基线外端口、非软件包 systemd 服务、qemu-guest-agent 高危调用）+ qemu-ga 12 个高危接口的封禁配置。纯 bash，不装新软件包。起因是我排查出一个伪装成 `[kworker]` 的后门。
+
 <br>
 
 ## 💬 来反驳我

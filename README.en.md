@@ -225,6 +225,8 @@ A model has a hard time catching its own errors. On real projects we often split
 | [`rules/`](framework/rules/) | Example rule text written for the AI to read |
 | [`poll.yml`](.github/workflows/poll.yml) | The poll on this page: issues plus GitHub Actions, no server |
 
+A separate repo, **[`vps-qga-guard`](https://github.com/parkerzhang-claude/vps-qga-guard)**: an hourly self-check for KVM VPS (fake kernel threads, ports outside the baseline, unpackaged systemd units, high-risk qemu-guest-agent calls) plus a qemu-ga config that blocks 12 high-risk RPCs. Pure bash, no new packages. I wrote it after tracking down a backdoor disguised as `[kworker]`.
+
 <br>
 
 ## 💬 Prove me wrong
