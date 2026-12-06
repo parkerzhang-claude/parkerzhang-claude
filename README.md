@@ -229,6 +229,20 @@
 | [`rules/`](framework/rules/) | 写给 AI 看的规则文字示例 |
 | [`poll.yml`](.github/workflows/poll.yml) | 这个主页的投票：Issue + GitHub Actions，不用服务器 |
 
+独立仓库 **[`geo-mock`](https://github.com/parkerzhang-claude/geo-mock)**（v0.4.0，Apache-2.0，2026-12 公开）：安卓应用，把局域网里一台主机发出的 NMEA 数据流接成系统的模拟 GPS 位置。1131 行 Kotlin（8 个源文件）+ 1 个单元测试，另带一份 123 行的 Python 演示数据源，clone 下来就能在自己设备上复现。**不内置任何地址**，全新安装界面显示 `NOT CONFIGURED`。每次 CI 构建都用 `apksigner` 打印签名证书和 APK 的 SHA-256，Release 里的包你可以自己 `sha256sum` 逐值比对。
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/parkerzhang-claude/geo-mock/main/docs/screenshots/app-running.jpg" width="30%" alt="应用运行中：SYNC ACTIVE，当前模拟位置和地点列表">
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/parkerzhang-claude/geo-mock/main/docs/screenshots/notification.jpg" width="30%" alt="通知栏：模拟定位服务运行中，10.0.0.1:3001 · NMEA / TCP">
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/parkerzhang-claude/geo-mock/main/docs/screenshots/google-maps.jpg" width="30%" alt="地图应用里的蓝点落在模拟坐标上">
+</p>
+
+<p align="center"><sub>实机截图（0.3.3 运行中）：服务状态 · 通知栏 · 地图里的实际效果。更多截图在仓库 <code>docs/screenshots/</code></sub></p>
+
+公开的是**脱敏快照**，这点我写在那个仓库主页上，不绕：原始提交历史和历次归档 APK 留在私有侧，因为早期提交和每个归档包里都带着我自己的内网地址。所以"十几个小时迭代了十几个版本"是我的陈述，不是你能在仓库里审计的东西；能审计的是新仓库自己的 CI 日志、Release 里的 APK 和源码本身。主动说清哪些你验不了，比把验不了的说成能验要好。
+
 另一个独立仓库 **[`vps-qga-guard`](https://github.com/parkerzhang-claude/vps-qga-guard)**：KVM VPS 每小时自查（伪装内核线程、基线外端口、非软件包 systemd 服务、qemu-guest-agent 高危调用）+ qemu-ga 12 个高危接口的封禁配置。纯 bash，不装新软件包。起因是我排查出一个伪装成 `[kworker]` 的后门。
 
 <br>

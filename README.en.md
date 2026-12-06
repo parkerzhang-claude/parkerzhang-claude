@@ -225,7 +225,21 @@ A model has a hard time catching its own errors. On real projects we often split
 | [`rules/`](framework/rules/) | Example rule text written for the AI to read |
 | [`poll.yml`](.github/workflows/poll.yml) | The poll on this page: issues plus GitHub Actions, no server |
 
-A separate repo, **[`vps-qga-guard`](https://github.com/parkerzhang-claude/vps-qga-guard)**: an hourly self-check for KVM VPS (fake kernel threads, ports outside the baseline, unpackaged systemd units, high-risk qemu-guest-agent calls) plus a qemu-ga config that blocks 12 high-risk RPCs. Pure bash, no new packages. I wrote it after tracking down a backdoor disguised as `[kworker]`.
+A standalone repo, **[`geo-mock`](https://github.com/parkerzhang-claude/geo-mock)** (v0.4.0, Apache-2.0, made public 2026-12): an Android app that takes an NMEA feed from a host on your LAN and publishes it as the system's mock GPS location. 1,131 lines of Kotlin across 8 source files, 1 unit test, plus a 123-line Python demo feed so you can reproduce it on your own device straight after a clone. **No address is baked in** — a fresh install shows `NOT CONFIGURED`. Every CI build prints the signing certificate and the APK's SHA-256 with `apksigner`, so you can `sha256sum` the Release artifact and compare value by value.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/parkerzhang-claude/geo-mock/main/docs/screenshots/app-running.jpg" width="30%" alt="App running: SYNC ACTIVE, current mock position and place list">
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/parkerzhang-claude/geo-mock/main/docs/screenshots/notification.jpg" width="30%" alt="Notification: mock location service running, 10.0.0.1:3001 NMEA over TCP">
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/parkerzhang-claude/geo-mock/main/docs/screenshots/google-maps.jpg" width="30%" alt="The blue dot in a map app sitting on the mocked coordinates">
+</p>
+
+<p align="center"><sub>Real-device screenshots (0.3.3 running): service state · notification · the result in a map app. More in <code>docs/screenshots/</code> in the repo.</sub></p>
+
+What's public is a **desensitized snapshot**, and I say so on that repo's front page rather than working around it: the original commit history and every archived APK stay private, because the early commits and each archived build carry my own internal addresses. So "a dozen versions in half a day" is my claim, not something you can audit in the repo; what you can audit is the new repo's own CI logs, the APK in Releases, and the source itself. Saying plainly which parts you can't verify beats passing off the unverifiable as verifiable.
+
+Another separate repo, **[`vps-qga-guard`](https://github.com/parkerzhang-claude/vps-qga-guard)**: an hourly self-check for KVM VPS (fake kernel threads, ports outside the baseline, unpackaged systemd units, high-risk qemu-guest-agent calls) plus a qemu-ga config that blocks 12 high-risk RPCs. Pure bash, no new packages. I wrote it after tracking down a backdoor disguised as `[kworker]`.
 
 <br>
 
